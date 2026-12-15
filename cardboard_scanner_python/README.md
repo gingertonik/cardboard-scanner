@@ -1,7 +1,7 @@
 # Cardboard Scanner — Python port (in progress)
 
 Cross-platform rewrite of the Windows/WPF app, targeting **Windows, macOS, and Linux**.
-The original C# app remains in `../src` and is unaffected.
+The original C# app remains in `../cardboard_scanner_csharp` and is unaffected.
 
 ## Status
 
@@ -17,8 +17,15 @@ The original C# app remains in `../src` and is unaffected.
 The whole app is ported: models, database, hashing, detection, OCR, Scryfall client, hybrid
 matcher, index builder, export, camera, and the PySide6 GUI.
 
+You may run the graphical application using:
 ```bash
-.venv/Scripts/python app.py
+uv run src/cardboard_scanner/app.py
+```
+
+or, as a shorthand:
+
+```bash
+uv run cardboard-scanner
 ```
 
 ## Bundled index — first run takes seconds, not hours
@@ -48,14 +55,8 @@ Set `CARDBOARD_DB` to point the app at a different database (handy for testing).
 ## Setup
 
 ```bash
-python -m venv .venv
+uv sync
 ```
-
-```bash
-.venv/Scripts/python -m pip install -r requirements.txt
-```
-
-(On macOS/Linux use `.venv/bin/python` instead of `.venv/Scripts/python`.)
 
 ## Run the self-test
 
@@ -64,7 +65,7 @@ lookup/search/printings, the hybrid matcher, finish-based dedup, export formats,
 camera device naming:
 
 ```bash
-.venv/Scripts/python selftest.py
+uv run src/cardboard_scanner/selftest.py
 ```
 
 ## Packaging
@@ -138,5 +139,5 @@ Consequences:
 Reproduce the measurement yourself:
 
 ```bash
-.venv/Scripts/python tools/hash_parity.py 6
+uv run tools/hash_parity.py 6
 ```
